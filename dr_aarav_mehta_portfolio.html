@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Aarav Mehta — Design Thinking Professor & Innovation Consultant</title>
+  <meta name="description" content="Dr. Aarav Mehta is a Design Thinking Professor and Innovation Consultant with 12+ years of experience, mentoring 40+ startups and training 3000+ learners."/>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — Design Tokens
+    ============================================================ */
+    :root {
+      --ink:      #1a1f36;
+      --gold:     #f0a500;
+      --coral:    #e8533a;
+      --bg:       #fafaf8;
+      --white:    #ffffff;
+      --grey-50:  #f4f4f1;
+      --grey-100: #e8e8e2;
+      --grey-300: #b0b0a8;
+      --grey-600: #6b6b60;
+      --text:     #2d2d2d;
+      --text-light:#5a5a52;
+      --radius:   12px;
+      --radius-sm: 6px;
+      --shadow:   0 4px 24px rgba(26,31,54,0.08);
+      --shadow-lg:0 12px 48px rgba(26,31,54,0.14);
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+      --nav-h:    72px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; }
+    h4 { font-size: 1.1rem; font-weight: 600; }
+    p { color: var(--text-light); line-height: 1.75; }
+    .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-alt { background: var(--grey-50); }
+    .section-dark { background: var(--ink); color: var(--white); }
+    .section-dark p { color: rgba(255,255,255,0.72); }
+    .text-center { text-align: center; }
+    .text-gold { color: var(--gold); }
+    .text-coral { color: var(--coral); }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-label-light { color: rgba(240,165,0,0.8); }
+
+    .section-title {
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      max-width: 600px;
+      font-size: 1.05rem;
+      margin-bottom: 56px;
+    }
+    .section-desc.centered { margin-left: auto; margin-right: auto; }
+
+    /* Gold underline accent */
+    .accent-line {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 20px 0 40px;
+    }
+    .accent-line.centered { margin-left: auto; margin-right: auto; }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1.5px solid currentColor;
+    }
+    .badge-gold { color: var(--gold); border-color: var(--gold); background: rgba(240,165,0,0.08); }
+    .badge-coral { color: var(--coral); border-color: var(--coral); background: rgba(232,83,58,0.08); }
+    .badge-ink { color: var(--ink); border-color: var(--ink); background: rgba(26,31,54,0.06); }
+    .badge-white { color: var(--white); border-color: rgba(255,255,255,0.4); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .btn-primary:hover { background: #d4910a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,165,0,0.3); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+    .btn-outline-dark:hover { background: var(--ink); color: var(--white); }
+    .btn-ghost { background: transparent; color: var(--gold); padding: 8px 0; font-weight: 600; }
+    .btn-ghost:hover { gap: 14px; }
+    .btn-ghost i { transition: transform 0.2s; }
+    .btn-ghost:hover i { transform: translateX(4px); }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+    /* Grid helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+    .fade-up-delay-1 { animation: fadeUp 0.7s 0.15s ease forwards; opacity: 0; }
+    .fade-up-delay-2 { animation: fadeUp 0.7s 0.3s ease forwards; opacity: 0; }
+    .fade-up-delay-3 { animation: fadeUp 0.7s 0.45s ease forwards; opacity: 0; }
+    .fade-in { animation: fadeIn 1s ease forwards; }
+
+    /* Scroll-trigger class (JS adds 'visible') */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 2px 20px rgba(26,31,54,0.1);
+      backdrop-filter: blur(12px);
+    }
+    #navbar.scrolled .nav-logo { color: var(--ink); }
+    #navbar.scrolled .nav-link { color: var(--ink); }
+    #navbar.scrolled .nav-link:hover { color: var(--gold); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.88);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 2px;
+      background: var(--gold);
+      transition: right 0.25s ease;
+    }
+    .nav-link:hover::after { right: 0; }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--ink) !important;
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: #d4910a; }
+    .nav-cta::after { display: none; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    #navbar.scrolled .hamburger span { background: var(--ink); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 999;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .mobile-nav.open { display: flex; transform: translateY(0); opacity: 1; }
+    .mobile-nav a {
+      font-weight: 500;
+      color: var(--ink);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--grey-100);
+      font-size: 1rem;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-h);
+    }
+
+    /* Decorative background pattern */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,165,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,83,58,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 0 60px;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .hero-cta-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 12px;
+    }
+    .hero-routes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 30px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .hero-route-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-route-btn i { font-size: 0.8rem; }
+
+    /* Hero photo card */
+    .hero-photo-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .hero-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .hero-name-card {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .hero-title-card {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 20px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .hero-tag {
+      background: rgba(240,165,0,0.15);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .hero-social {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .hero-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Impact metrics bar */
+    .impact-bar {
+      background: rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 40px 0;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .impact-item { }
+    .impact-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+      animation: countUp 0.8s ease forwards;
+    }
+    .impact-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .impact-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.1);
+      align-self: stretch;
+      display: none;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-visual {
+      position: sticky;
+      top: 100px;
+    }
+    .about-photo-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--ink) 0%, #2d3561 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-photo-frame::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(240,165,0,0.1), transparent);
+    }
+    .about-initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.15);
+      z-index: 1;
+    }
+    .about-badge-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .about-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .about-badge-item i { color: var(--gold); font-size: 1.1rem; width: 20px; }
+    .about-content {}
+    .about-lead {
+      font-size: 1.18rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+    .philosophy-block {
+      border-left: 4px solid var(--gold);
+      padding: 24px 28px;
+      background: var(--grey-50);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 32px 0;
+    }
+    .philosophy-block blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .philosophy-block cite {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--grey-600);
+      margin-top: 10px;
+      font-style: normal;
+      font-weight: 600;
+    }
+    .about-education {
+      margin-top: 32px;
+    }
+    .edu-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--grey-100);
+    }
+    .edu-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+    .edu-degree { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+    .edu-inst { font-size: 0.83rem; color: var(--grey-600); margin-top: 2px; }
+
+    /* ============================================================
+       EXPERTISE SECTION
+    ============================================================ */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .expertise-card {
+      padding: 40px 36px;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .expertise-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .expertise-card:hover::before { transform: scaleX(1); }
+    .expertise-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .expertise-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(240,165,0,0.12), rgba(232,83,58,0.12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .expertise-card h3 { margin-bottom: 12px; }
+    .expertise-card p { font-size: 0.93rem; line-height: 1.75; margin-bottom: 20px; }
+    .expertise-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .etag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      background: var(--grey-50);
+      border-radius: 20px;
+      color: var(--grey-600);
+    }
+
+    /* ============================================================
+       PROJECTS SECTION
+    ============================================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .project-card {
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .project-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+    .project-thumb-1 { background: linear-gradient(135deg, #1a1f36, #2d3561); }
+    .project-thumb-2 { background: linear-gradient(135deg, #e8533a, #f0a500); }
+    .project-thumb-3 { background: linear-gradient(135deg, #2d3561, #e8533a); }
+    .project-thumb-4 { background: linear-gradient(135deg, #f0a500, #1a1f36); }
+    .project-thumb-5 { background: linear-gradient(135deg, #0d6e6e, #1a1f36); }
+    .project-thumb-6 { background: linear-gradient(135deg, #6b4c9a, #e8533a); }
+    .project-body { padding: 24px; }
+    .project-body h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .project-body p { font-size: 0.87rem; margin-bottom: 16px; }
+    .project-outcome {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       RESEARCH SECTION
+    ============================================================ */
+    .research-list { display: flex; flex-direction: column; gap: 24px; }
+    .research-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--gold);
+      transition: var(--transition);
+    }
+    .research-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .research-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .research-year {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .research-journal {
+      font-size: 0.78rem;
+      color: var(--grey-600);
+      font-style: italic;
+    }
+    .research-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .research-abstract { font-size: 0.9rem; margin-bottom: 12px; }
+    .research-plain {
+      background: var(--grey-50);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .research-plain strong { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .current-research {
+      background: linear-gradient(135deg, rgba(240,165,0,0.08), rgba(232,83,58,0.05));
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      border: 1px solid rgba(240,165,0,0.2);
+      margin-top: 40px;
+    }
+    .current-research h4 { color: var(--gold); margin-bottom: 16px; }
+    .current-research ul { display: flex; flex-direction: column; gap: 8px; }
+    .current-research li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    .current-research li i { color: var(--gold); font-size: 0.8rem; }
+
+    /* ============================================================
+       WORKSHOPS SECTION
+    ============================================================ */
+    .workshops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .workshop-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .workshop-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .workshop-card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .workshop-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .workshop-card p { font-size: 0.87rem; margin-bottom: 16px; }
+    .workshop-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .workshop-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--grey-600);
+    }
+    .workshop-meta-item i { color: var(--gold); width: 14px; }
+    .workshop-outcome {
+      background: rgba(240,165,0,0.08);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .workshop-outcome strong { color: var(--gold); }
+    .download-cta {
+      margin-top: 48px;
+      text-align: center;
+      padding: 36px;
+      background: var(--ink);
+      border-radius: var(--radius);
+      color: var(--white);
+    }
+    .download-cta p { color: rgba(255,255,255,0.7); margin: 10px 0 24px; }
+
+    /* ============================================================
+       MENTORSHIP SECTION
+    ============================================================ */
+    .mentorship-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .mentorship-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,180,80,0.1);
+      border: 1px solid rgba(0,180,80,0.3);
+      color: #00a050;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .mentorship-status .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #00c060;
+      animation: pulse 1.5s infinite;
+    }
+    .mentorship-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .mentorship-metric {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .mentorship-metric-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .mentorship-metric-label {
+      font-size: 0.82rem;
+      color: var(--grey-600);
+      margin-top: 4px;
+    }
+    .story-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .story-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--gold);
+    }
+    .story-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .story-name { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+    .story-role { font-size: 0.78rem; color: var(--grey-600); margin-bottom: 12px; }
+    .story-text { font-size: 0.87rem; color: var(--text-light); line-height: 1.7; }
+    .story-outcome {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--coral);
+    }
+
+    /* ============================================================
+       CONSULTANCY SECTION
+    ============================================================ */
+    .consultancy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+    .consultancy-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: var(--transition);
+    }
+    .consultancy-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(240,165,0,0.4); transform: translateY(-6px); }
+    .consultancy-card i { font-size: 1.8rem; color: var(--gold); margin-bottom: 20px; display: block; }
+    .consultancy-card h3 { color: var(--white); margin-bottom: 12px; }
+    .consultancy-card p { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-bottom: 20px; }
+    .consultancy-detail {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 14px;
+      margin-top: 4px;
+    }
+    .consultancy-detail span { display: block; margin-bottom: 5px; }
+    .consultancy-detail span i { font-size: 0.7rem; color: var(--gold); margin-right: 4px; }
+
+    /* FAQ */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+    .faq-q i { color: var(--gold); transition: transform 0.3s; font-size: 0.8rem; }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .faq-a.open { max-height: 200px; padding-bottom: 16px; }
+    .faq-q.active i { transform: rotate(180deg); }
+
+    /* ============================================================
+       TRUSTED BY / MEDIA SECTION
+    ============================================================ */
+    .trusted-strip {
+      padding: 40px 0;
+      border-top: 1px solid var(--grey-100);
+      border-bottom: 1px solid var(--grey-100);
+      text-align: center;
+    }
+    .trusted-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey-300);
+      margin-bottom: 24px;
+    }
+    .logo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 32px 48px;
+    }
+    .logo-item {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--grey-300);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .logo-item:hover { color: var(--ink); }
+
+    /* Media features */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .media-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .media-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .media-source {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-300);
+      margin-bottom: 10px;
+    }
+    .media-headline { font-size: 0.95rem; color: var(--ink); font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+    .media-date { font-size: 0.78rem; color: var(--grey-300); }
+
+    /* ============================================================
+       BLOG / THOUGHT LEADERSHIP
+    ============================================================ */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+    }
+    .blog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .blog-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .blog-thumb-1 { background: linear-gradient(135deg, #1a1f36, #f0a500); height: 260px; }
+    .blog-thumb-2 { background: linear-gradient(135deg, #e8533a, #2d3561); }
+    .blog-thumb-3 { background: linear-gradient(135deg, #0d6e6e, #f0a500); }
+    .blog-body { padding: 24px; }
+    .blog-category {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .blog-body h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .blog-body p { font-size: 0.87rem; margin-bottom: 16px; }
+    .blog-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--grey-300);
+    }
+    .exploring-strip {
+      background: var(--grey-50);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .exploring-strip i { font-size: 1.5rem; color: var(--gold); flex-shrink: 0; }
+    .exploring-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .exploring-text { font-size: 0.9rem; color: var(--text-light); }
+    .free-resource {
+      margin-top: 48px;
+      background: linear-gradient(135deg, var(--ink), #2d3561);
+      border-radius: var(--radius);
+      padding: 40px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .free-resource h3 { font-size: 1.3rem; color: var(--white); margin-bottom: 8px; }
+    .free-resource p { color: rgba(255,255,255,0.7); }
+
+    /* ============================================================
+       TESTIMONIALS SECTION
+    ============================================================ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+    .testimonial-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.2;
+      position: absolute;
+      top: 12px; left: 24px;
+      line-height: 1;
+    }
+    .testimonial-text {
+      font-size: 0.93rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .testimonial-role { font-size: 0.78rem; color: var(--grey-600); }
+    .testimonial-stars { color: var(--gold); font-size: 0.78rem; margin-bottom: 4px; }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info {}
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p { margin-bottom: 32px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--grey-100);
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(240,165,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-item-text { font-size: 0.88rem; color: var(--text-light); }
+    .contact-item-text strong { display: block; font-size: 0.82rem; color: var(--grey-300); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+    .contact-form h3 { margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--grey-100);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { height: 110px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #111425;
+      color: rgba(255,255,255,0.55);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: 0.87rem; margin: 14px 0 24px; max-width: 280px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h5 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .footer-bottom a { color: var(--gold); }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    #scrollTop {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(240,165,0,0.35);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: var(--transition);
+      z-index: 800;
+    }
+    #scrollTop.visible { opacity: 1; transform: translateY(0); }
+    #scrollTop:hover { background: #d4910a; transform: translateY(-4px); }
+
+    /* ============================================================
+       RESPONSIVE — Mobile & Tablet
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { position: static; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      .blog-grid .blog-card:first-child { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; padding: 60px 0 40px; }
+      .hero-photo-card { max-width: 320px; margin: 0 auto; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .workshops-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .mentorship-hero { grid-template-columns: 1fr; }
+      .story-cards { grid-template-columns: 1fr; }
+      .consultancy-grid { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-grid .blog-card:first-child { grid-column: span 1; }
+      .free-resource { flex-direction: column; text-align: center; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .mentorship-metrics { grid-template-columns: repeat(2, 1fr); }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-routes { flex-direction: column; }
+      .hero-route-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">Dr. Aarav <span>Mehta</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#expertise" class="nav-link">Expertise</a></li>
+        <li><a href="#research" class="nav-link">Research</a></li>
+        <li><a href="#workshops" class="nav-link">Workshops</a></li>
+        <li><a href="#blog" class="nav-link">Insights</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Work With Me</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#expertise" class="mobile-nav-link">Expertise</a>
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#research" class="mobile-nav-link">Research</a>
+    <a href="#workshops" class="mobile-nav-link">Workshops</a>
+    <a href="#mentorship" class="mobile-nav-link">Mentorship</a>
+    <a href="#consultancy" class="mobile-nav-link">Consultancy</a>
+    <a href="#blog" class="mobile-nav-link">Insights</a>
+    <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: Text Content -->
+        <div>
+          <p class="hero-eyebrow fade-up">Design Thinking · Innovation · Impact</p>
+          <h1 class="hero-title fade-up-delay-1">
+            Turning <em>Uncertainty</em><br/>Into Design
+          </h1>
+          <p class="hero-subtitle fade-up-delay-1">PhD · Innovation & Design Thinking &nbsp;|&nbsp; M.Tech · Industrial Engineering</p>
+          <p class="hero-desc fade-up-delay-2">
+            I help students, startups, and organisations navigate ambiguity with rigour and creativity. 
+            My work sits at the intersection of human-centred design, innovation systems, and AI integration — 
+            turning messy challenges into structured, actionable breakthroughs.
+          </p>
+
+          <div class="hero-cta-group fade-up-delay-2">
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-handshake"></i> Work With Me</a>
+            <a href="#about" class="btn btn-outline"><i class="fas fa-user"></i> Learn More</a>
+          </div>
+
+          <div class="fade-up-delay-3">
+            <p class="hero-cta-label">I work with →</p>
+            <div class="hero-routes">
+              <a href="#mentorship" class="hero-route-btn"><i class="fas fa-graduation-cap"></i> Students & Researchers</a>
+              <a href="#consultancy" class="hero-route-btn"><i class="fas fa-rocket"></i> Startups & Founders</a>
+              <a href="#workshops" class="hero-route-btn"><i class="fas fa-building"></i> Organisations & L&D Teams</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Photo Card -->
+        <div class="hero-photo-card fade-in">
+          <div class="hero-avatar">AM</div>
+          <p class="hero-name-card">Dr. Aarav Mehta</p>
+          <p class="hero-title-card">Design Thinking Professor &amp; Innovation Consultant</p>
+          <div class="hero-tags">
+            <span class="hero-tag">Design Thinking</span>
+            <span class="hero-tag">Innovation</span>
+            <span class="hero-tag">AI Integration</span>
+            <span class="hero-tag">Entrepreneurship</span>
+          </div>
+          <div class="hero-social">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            <a href="#" aria-label="ResearchGate"><i class="fas fa-flask"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Metrics Bar -->
+    <div class="impact-bar">
+      <div class="container">
+        <div class="impact-grid">
+          <div class="impact-item">
+            <span class="impact-number">3000+</span>
+            <span class="impact-label">Learners Trained</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">40+</span>
+            <span class="impact-label">Startups Mentored</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">200+</span>
+            <span class="impact-label">Student Projects</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-number">75+</span>
+            <span class="impact-label">Workshops Delivered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRUSTED BY
+  ============================================================ -->
+  <div class="trusted-strip">
+    <div class="container">
+      <p class="trusted-label">Trusted by leading institutions &amp; organisations</p>
+      <div class="logo-strip">
+        <span class="logo-item">IIM Bangalore</span>
+        <span class="logo-item">NIT Pune</span>
+        <span class="logo-item">Tata Nexarc</span>
+        <span class="logo-item">Persistent Systems</span>
+        <span class="logo-item">NASSCOM FutureSkills</span>
+        <span class="logo-item">Symbiosis International</span>
+        <span class="logo-item">Startup India</span>
+        <span class="logo-item">MIT Pune</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Left: Visual -->
+        <div class="about-visual reveal">
+          <div class="about-photo-frame">
+            <span class="about-initials">AM</span>
+          </div>
+          <div class="about-badge-strip">
+            <div class="about-badge-item">
+              <i class="fas fa-award"></i>
+              <span>PhD — Innovation &amp; Design Thinking, IIT Bombay</span>
+            </div>
+            <div class="about-badge-item">
+              <i class="fas fa-cogs"></i>
+              <span>M.Tech — Industrial Engineering, NIT Trichy</span>
+            </div>
+            <div class="about-badge-item">
+              <i class="fas fa-calendar-check"></i>
+              <span>12+ Years of Practice &amp; Teaching</span>
+            </div>
+            <div class="about-badge-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Based in Pune, Maharashtra, India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="about-content reveal">
+          <span class="section-label">About</span>
+          <h2 class="section-title">The Story Behind<br/>the Method</h2>
+          <div class="accent-line"></div>
+
+          <p class="about-lead">
+            Twelve years ago, I walked into a startup's war room in Pune — a product team convinced they were solving 
+            the right problem. They'd spent eight months building a solution that no one needed. That moment changed 
+            everything about how I approach innovation.
+          </p>
+
+          <p style="margin-bottom:18px;">
+            Today, I'm a Professor of Design Thinking at the School of Management &amp; Entrepreneurship, 
+            Symbiosis International University, and an independent innovation consultant working at the intersection 
+            of human-centred design, AI integration, and entrepreneurial systems. My work blends rigorous research 
+            with the practical urgency of real-world problem solving.
+          </p>
+
+          <p style="margin-bottom:18px;">
+            I completed my PhD at IIT Bombay, where my dissertation explored how design thinking methodologies 
+            can be adapted for resource-constrained innovation environments — a question born directly from watching 
+            Indian startups struggle not because of lack of talent, but because of the absence of structured 
+            creative process.
+          </p>
+
+          <p>
+            My practice spans university classrooms, corporate innovation labs, government-backed incubators, 
+            and early-stage startup studios. I believe deeply that great design thinking is not a luxury for 
+            large organisations — it is a survival skill for anyone navigating a world that changes faster 
+            than any plan can anticipate.
+          </p>
+
+          <div class="philosophy-block">
+            <blockquote>
+              "The goal of design thinking is not to find the perfect solution — 
+              it is to build the capacity to keep solving. That capacity is what I teach."
+            </blockquote>
+            <cite>— Dr. Aarav Mehta, Design Thinking Forum, 2023</cite>
+          </div>
+
+          <!-- Education -->
+          <div class="about-education">
+            <h4 style="margin-bottom:8px; color:var(--ink);">Academic Background</h4>
+            <div class="edu-item">
+              <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <div class="edu-degree">PhD in Innovation &amp; Design Thinking</div>
+                <div class="edu-inst">IIT Bombay · 2013 · Dissertation: "Design Thinking in Resource-Constrained Environments"</div>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-icon"><i class="fas fa-cog"></i></div>
+              <div>
+                <div class="edu-degree">M.Tech in Industrial Engineering</div>
+                <div class="edu-inst">NIT Trichy · 2009 · Specialisation: Human Factors &amp; Systems Design</div>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-icon"><i class="fas fa-university"></i></div>
+              <div>
+                <div class="edu-degree">B.Tech in Mechanical Engineering</div>
+                <div class="edu-inst">Pune University · 2007 · First Class with Distinction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXPERTISE SECTION
+  ============================================================ -->
+  <section id="expertise" class="section section-alt">
+    <div class="container">
+      <span class="section-label">Core Expertise</span>
+      <h2 class="section-title">Where Rigour Meets Creativity</h2>
+      <div class="accent-line"></div>
+      <p class="section-desc">
+        My expertise is not a collection of buzzwords — it's a coherent system built over twelve years 
+        of teaching, consulting, and researching at the edge of theory and practice.
+      </p>
+
+      <div class="expertise-grid">
+
+        <div class="expertise-card reveal">
+          <div class="expertise-icon"><i class="fas fa-brain"></i></div>
+          <h3>Design Thinking</h3>
+          <p>
+            Deep expertise in the full five-stage design thinking process — Empathise, Define, Ideate, Prototype, 
+            Test — adapted for academic, startup, and corporate contexts. My approach integrates systems thinking 
+            with ethnographic research techniques, enabling teams to solve not just the presenting problem 
+            but the underlying architecture of the challenge.
+          </p>
+          <div class="expertise-tags">
+            <span class="etag">Human-Centred Design</span>
+            <span class="etag">Ethnographic Research</span>
+            <span class="etag">Rapid Prototyping</span>
+            <span class="etag">Systems Thinking</span>
+            <span class="etag">IDEO Methodology</span>
+          </div>
+        </div>
+
+        <div class="expertise-card reveal">
+          <div class="expertise-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Innovation Strategy</h3>
+          <p>
+            From disruptive innovation frameworks to incremental improvement methodologies, I help 
+            organisations build innovation capability — not just generate ideas. I've designed innovation 
+            programmes for manufacturing firms, financial services startups, and public-sector bodies, 
+            grounding each in the specific cultural and operational reality of the client.
+          </p>
+          <div class="expertise-tags">
+            <span class="etag">Blue Ocean Strategy</span>
+            <span class="etag">Jobs-to-be-Done</span>
+            <span class="etag">Innovation Culture</span>
+            <span class="etag">Lean Innovation</span>
+            <span class="etag">Stage-Gate Process</span>
+          </div>
+        </div>
+
+        <div class="expertise-card reveal">
+          <div class="expertise-icon"><i class="fas fa-robot"></i></div>
+          <h3>AI Integration in Design</h3>
+          <p>
+            One of my most current and distinctive areas of practice — how AI tools and machine learning 
+            capabilities can be embedded in the design thinking process without displacing human empathy 
+            and creativity. I've developed frameworks for "AI-augmented empathy mapping," "generative 
+            prototype acceleration," and "algorithmic ideation scaffolding."
+          </p>
+          <div class="expertise-tags">
+            <span class="etag">Generative AI</span>
+            <span class="etag">AI-augmented Research</span>
+            <span class="etag">Human-AI Collaboration</span>
+            <span class="etag">Responsible AI Design</span>
+          </div>
+        </div>
+
+        <div class="expertise-card reveal">
+          <div class="expertise-icon"><i class="fas fa-rocket"></i></div>
+          <h3>Entrepreneurship &amp; Startup Mentoring</h3>
+          <p>
+            Over 40 startups mentored across fintech, edtech, healthtech, and sustainable design sectors. 
+            My approach to startup mentoring uses design thinking as a foundational operating system — 
+            helping founders understand their user more deeply, define their value proposition more precisely, 
+            and test their assumptions more cheaply, before committing to costly product development.
+          </p>
+          <div class="expertise-tags">
+            <span class="etag">Lean Startup</span>
+            <span class="etag">MVP Design</span>
+            <span class="etag">Value Proposition Canvas</span>
+            <span class="etag">Market Validation</span>
+            <span class="etag">Pitch Coaching</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS & INITIATIVES
+  ============================================================ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <span class="section-label">Projects &amp; Initiatives</span>
+      <h2 class="section-title">Where Theory Became Transformation</h2>
+      <div class="accent-line"></div>
+      <p class="section-desc">
+        Selected projects that represent the breadth and depth of applied design thinking — across sectors, 
+        scales, and stages of complexity.
+      </p>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-thumb project-thumb-1">🏥</div>
+          <div class="project-body">
+            <span class="badge badge-coral" style="margin-bottom:10px;">Healthtech</span>
+            <h3>Patient Journey Redesign — Sahyadri Hospital Network</h3>
+            <p>Led a 14-week design thinking sprint with a multidisciplinary team to redesign the patient admission and discharge experience across 6 hospital branches. Used shadowing, journey mapping, and co-design workshops with patients and nursing staff.</p>
+            <div class="project-outcome"><i class="fas fa-arrow-trend-up"></i> 34% reduction in perceived wait time; 28% improvement in patient satisfaction scores (CSAT)</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb project-thumb-2">🎓</div>
+          <div class="project-body">
+            <span class="badge badge-gold" style="margin-bottom:10px;">EdTech</span>
+            <h3>Rural Dropout Prevention — Govt. of Maharashtra Initiative</h3>
+            <p>Partnered with Maharashtra's School Education Department to apply design thinking to understand and address secondary school dropout in rural Vidarbha. Conducted 3 months of field research in 12 villages, mapping systemic and emotional barriers.</p>
+            <div class="project-outcome"><i class="fas fa-arrow-trend-up"></i> Pilot programme led to 19% improvement in attendance in participating schools over 1 academic year</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb project-thumb-3">🌱</div>
+          <div class="project-body">
+            <span class="badge badge-ink" style="margin-bottom:10px;">Sustainability</span>
+            <h3>Circular Economy Toolkit — SME Manufacturing Cluster, Chakan</h3>
+            <p>Designed and delivered a design thinking-based circular economy adoption toolkit for a cluster of 22 SME manufacturers. Workshops integrated waste stream mapping, supplier empathy, and business model iteration.</p>
+            <div class="project-outcome"><i class="fas fa-arrow-trend-up"></i> 8 companies adopted new circular practices; estimated 12% average material cost reduction</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb project-thumb-4">💳</div>
+          <div class="project-body">
+            <span class="badge badge-coral" style="margin-bottom:10px;">Fintech</span>
+            <h3>Financial Inclusion UX Research — Rural Maharashtra</h3>
+            <p>Conducted qualitative research for a fintech startup seeking to design a credit product for rural women entrepreneurs. Used contextual inquiry and participatory design methods across 4 districts.</p>
+            <div class="project-outcome"><i class="fas fa-arrow-trend-up"></i> Insights directly shaped product design; startup acquired 2,400 users in 90-day pilot</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb project-thumb-5">🤖</div>
+          <div class="project-body">
+            <span class="badge badge-gold" style="margin-bottom:10px;">AI &amp; Innovation</span>
+            <h3>AI-Augmented Design Sprint Framework (AADSF)</h3>
+            <p>Developed and published an original framework integrating AI tools (LLMs, image generation, sentiment analysis) into the five-stage design thinking process. Piloted with 3 corporate clients and 2 university cohorts.</p>
+            <div class="project-outcome"><i class="fas fa-arrow-trend-up"></i> Reduced average ideation-to-prototype time by 40% in pilot cohorts; framework published in Design Studies Journal</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb project-thumb-6">🏙️</div>
+          <div class="project-body">
+            <span class="badge badge-ink" style="margin-bottom:10px;">Public Sector</span>
+            <h3>Smart City Citizen Experience — Pune Municipal Corporation</h3>
+            <p>Facilitated a design thinking-based citizen co-creation programme for Pune Smart City initiatives. Ran 6 community ideation workshops with 400+ citizens to reimagine waste management and public transport interfaces.</p>
+            <div class="project-outcome"><i class="fas fa-arrow-trend-up"></i> 3 citizen-led ideas prototyped and submitted to PMC for implementation consideration</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RESEARCH & PUBLICATIONS
+  ============================================================ -->
+  <section id="research" class="section section-alt">
+    <div class="container">
+      <span class="section-label">Research &amp; Publications</span>
+      <h2 class="section-title">Making Knowledge Useful</h2>
+      <div class="accent-line"></div>
+      <p class="section-desc">
+        My research asks practical questions rooted in real tensions between design theory and implementation 
+        reality. Plain-English summaries accompany each paper — because insight should not require a journal subscription.
+      </p>
+
+      <div class="research-list">
+
+        <div class="research-card reveal">
+          <div class="research-meta">
+            <span class="research-year">2024</span>
+            <span class="badge badge-gold">Journal Article</span>
+            <span class="research-journal">Design Studies, Vol. 91</span>
+          </div>
+          <h3>AI-Augmented Empathy: How Language Models Can Enhance, Without Replacing, User Research in Design Thinking</h3>
+          <p class="research-abstract">
+            <strong>Abstract:</strong> This paper presents a theoretical and empirical examination of the "AI-Augmented Design Sprint Framework" (AADSF), testing whether LLM-generated synthetic empathy data can meaningfully supplement — without substituting — primary user research. Findings from three corporate pilots (n=84 participants) suggest AI augmentation reduces research time by 38% while maintaining 91% alignment with human-gathered insights when used in structured hybrid protocols.
+          </p>
+          <div class="research-plain">
+            <strong>📖 Plain English Summary</strong><br/>
+            Can AI help designers understand users better? This paper says yes — but only when AI is used as a helper, not a replacement. Teams using AI tools alongside real user interviews were faster AND nearly as accurate as teams doing only traditional research. The key is using AI to generate questions and hypotheses, not answers.
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#" class="btn-ghost btn" style="font-size:0.85rem;">Read Paper <i class="fas fa-arrow-right"></i></a>
+            <span class="badge badge-coral">Scopus Q1</span>
+            <span class="badge badge-ink">Citations: 23</span>
+          </div>
+        </div>
+
+        <div class="research-card reveal">
+          <div class="research-meta">
+            <span class="research-year">2022</span>
+            <span class="badge badge-gold">Journal Article</span>
+            <span class="research-journal">International Journal of Innovation Management, Vol. 26</span>
+          </div>
+          <h3>Design Thinking Adoption Barriers in Indian SMEs: A Multi-Site Ethnographic Study</h3>
+          <p class="research-abstract">
+            <strong>Abstract:</strong> Despite growing advocacy for design thinking in management education and corporate practice, adoption among small and medium enterprises (SMEs) in emerging economies remains limited. This paper reports findings from a 24-month ethnographic study of 18 SMEs in the Pune-Nashik industrial corridor, identifying seven structural, cultural, and cognitive barriers to design thinking adoption and proposing a contextualised adoption model.
+          </p>
+          <div class="research-plain">
+            <strong>📖 Plain English Summary</strong><br/>
+            Why don't more small businesses use design thinking? This two-year study visited 18 real companies to find out. The main blockers weren't money or time — they were fear of "looking soft," distrust of methods that don't produce immediate numbers, and middle managers unsure how to explain the value upward. This paper gives practitioners a practical model for overcoming each barrier.
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#" class="btn-ghost btn" style="font-size:0.85rem;">Read Paper <i class="fas fa-arrow-right"></i></a>
+            <span class="badge badge-coral">Scopus Q2</span>
+            <span class="badge badge-ink">Citations: 67</span>
+          </div>
+        </div>
+
+        <div class="research-card reveal">
+          <div class="research-meta">
+            <span class="research-year">2020</span>
+            <span class="badge badge-gold">Conference Paper</span>
+            <span class="research-journal">Academy of Management Annual Meeting, Vancouver</span>
+          </div>
+          <h3>Rapid Empathy: Testing the Validity of 90-Minute Contextual Inquiry Protocols in Time-Constrained Design Sprints</h3>
+          <p class="research-abstract">
+            <strong>Abstract:</strong> Traditional ethnographic user research is incompatible with the time constraints of design sprints, hackathons, and startup discovery phases. This paper presents and validates a "Rapid Empathy Protocol" (REP) — a 90-minute structured observation and interview methodology — testing its output quality against conventional 3-day contextual inquiry across 6 paired design sprint cohorts (n=112 participants).
+          </p>
+          <div class="research-plain">
+            <strong>📖 Plain English Summary</strong><br/>
+            Startups and sprint teams often skip user research because it "takes too long." This paper says: what if it didn't? We tested a 90-minute user research method against the traditional 3-day version and found it produced insights that were 84% as useful for design decision-making. Not perfect — but good enough for early-stage decisions, and infinitely better than no research at all.
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#" class="btn-ghost btn" style="font-size:0.85rem;">Read Paper <i class="fas fa-arrow-right"></i></a>
+            <span class="badge badge-ink">Citations: 112</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Current Research Interests -->
+      <div class="current-research reveal">
+        <h4><i class="fas fa-microscope"></i> &nbsp;Current Research Interests (2024–25)</h4>
+        <ul>
+          <li><i class="fas fa-arrow-right"></i> Design thinking pedagogy in undergraduate engineering education — does it transfer beyond the classroom?</li>
+          <li><i class="fas fa-arrow-right"></i> Ethical frameworks for AI-generated user personas in design research</li>
+          <li><i class="fas fa-arrow-right"></i> Cross-cultural adaptation of design thinking methodologies — India, Southeast Asia, and Sub-Saharan Africa comparative study</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WORKSHOPS & TRAINING
+  ============================================================ -->
+  <section id="workshops" class="section">
+    <div class="container">
+      <span class="section-label">Workshops &amp; Training</span>
+      <h2 class="section-title">Learning That Actually Changes Behaviour</h2>
+      <div class="accent-line"></div>
+      <p class="section-desc">
+        Every workshop I design starts with the same question: "What will participants do differently on Monday morning?" 
+        If I can't answer that, the workshop is not ready.
+      </p>
+
+      <div class="workshops-grid">
+
+        <div class="workshop-card reveal">
+          <span class="workshop-card-icon">🧠</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="badge badge-gold">Flagship</span>
+            <span class="badge badge-ink">In-person / Hybrid</span>
+          </div>
+          <h3>Design Thinking Masterclass</h3>
+          <p>An immersive, end-to-end introduction to the design thinking process. Participants work through a real challenge using all five stages — Empathise through Test — over two intensive days. Suitable for teams, managers, and entrepreneurs.</p>
+          <div class="workshop-meta">
+            <div class="workshop-meta-item"><i class="fas fa-clock"></i> 2 days (14–16 hours)</div>
+            <div class="workshop-meta-item"><i class="fas fa-users"></i> 12–40 participants</div>
+            <div class="workshop-meta-item"><i class="fas fa-building"></i> Corporate / University / Open Cohort</div>
+          </div>
+          <div class="workshop-outcome"><strong>Outcome:</strong> Participants leave with a tested prototype and a complete design thinking case study from their own organisation's challenge.</div>
+        </div>
+
+        <div class="workshop-card reveal">
+          <span class="workshop-card-icon">🚀</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="badge badge-coral">Popular</span>
+            <span class="badge badge-ink">In-person</span>
+          </div>
+          <h3>Innovation Sprint for Startups</h3>
+          <p>A compressed, high-intensity problem-solving workshop designed specifically for early-stage startup teams. Uses rapid empathy protocols, competitive assumption mapping, and MVP canvas design in a single high-energy day.</p>
+          <div class="workshop-meta">
+            <div class="workshop-meta-item"><i class="fas fa-clock"></i> 1 day (8 hours)</div>
+            <div class="workshop-meta-item"><i class="fas fa-users"></i> 4–20 participants</div>
+            <div class="workshop-meta-item"><i class="fas fa-building"></i> Startup / Incubator / Accelerator</div>
+          </div>
+          <div class="workshop-outcome"><strong>Outcome:</strong> Startup teams leave with a refined problem statement, 3 testable hypotheses, and a 1-page MVP test plan.</div>
+        </div>
+
+        <div class="workshop-card reveal">
+          <span class="workshop-card-icon">🤖</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="badge badge-gold">New 2024</span>
+            <span class="badge badge-ink">Online / Hybrid</span>
+          </div>
+          <h3>AI &amp; Design Thinking: A New Practice</h3>
+          <p>A forward-looking workshop exploring how AI tools (generative AI, sentiment analysis, synthetic user data) can be integrated responsibly into the design thinking process. Includes live hands-on exercises with AI tools within facilitated design challenges.</p>
+          <div class="workshop-meta">
+            <div class="workshop-meta-item"><i class="fas fa-clock"></i> Half-day (4 hours) or Full-day</div>
+            <div class="workshop-meta-item"><i class="fas fa-users"></i> Up to 60 participants online</div>
+            <div class="workshop-meta-item"><i class="fas fa-building"></i> Corporate Innovation Teams / L&amp;D</div>
+          </div>
+          <div class="workshop-outcome"><strong>Outcome:</strong> Teams leave with an AI-integration protocol mapped to their existing design/product process and 3 immediately actionable AI tool recommendations.</div>
+        </div>
+
+        <div class="workshop-card reveal">
+          <span class="workshop-card-icon">🎓</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="badge badge-ink">Academic</span>
+            <span class="badge badge-ink">Semester-length</span>
+          </div>
+          <h3>Design Thinking for Engineering Students</h3>
+          <p>A structured 12-week elective module for engineering and management students that integrates DT methodology with capstone projects. Students tackle live industry problems sourced from partner organisations, applying each DT stage progressively.</p>
+          <div class="workshop-meta">
+            <div class="workshop-meta-item"><i class="fas fa-clock"></i> 12 weeks · 3 hours/week</div>
+            <div class="workshop-meta-item"><i class="fas fa-users"></i> 20–60 students</div>
+            <div class="workshop-meta-item"><i class="fas fa-building"></i> University / Engineering College</div>
+          </div>
+          <div class="workshop-outcome"><strong>Outcome:</strong> Students complete a full DT project with industry partner; 40% of past cohorts have progressed to startup or internship opportunities from their projects.</div>
+        </div>
+
+        <div class="workshop-card reveal">
+          <span class="workshop-card-icon">🌿</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="badge badge-gold">Corporate</span>
+            <span class="badge badge-ink">Customised</span>
+          </div>
+          <h3>Building an Innovation Culture</h3>
+          <p>A multi-session programme for leadership and management teams seeking to embed design thinking capability across their organisation — not just as a project methodology, but as a cultural practice. Includes pre-diagnostic, facilitated sessions, and 90-day action planning.</p>
+          <div class="workshop-meta">
+            <div class="workshop-meta-item"><i class="fas fa-clock"></i> 3 sessions over 6–8 weeks</div>
+            <div class="workshop-meta-item"><i class="fas fa-users"></i> Leadership teams: 10–30</div>
+            <div class="workshop-meta-item"><i class="fas fa-building"></i> Mid-large enterprises</div>
+          </div>
+          <div class="workshop-outcome"><strong>Outcome:</strong> Participating organisations leave with a custom Innovation Playbook, trained internal facilitators, and a 12-month innovation culture roadmap.</div>
+        </div>
+
+        <div class="workshop-card reveal">
+          <span class="workshop-card-icon">📊</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="badge badge-coral">Short Course</span>
+            <span class="badge badge-ink">Online</span>
+          </div>
+          <h3>5-Day Design Thinking Sprint (Online)</h3>
+          <p>A self-paced yet cohort-based online sprint that guides participants through one design challenge, one stage per day, with live virtual facilitation each evening. Designed for busy professionals who can't commit to full-day workshops.</p>
+          <div class="workshop-meta">
+            <div class="workshop-meta-item"><i class="fas fa-clock"></i> 5 evenings · 2 hours/session</div>
+            <div class="workshop-meta-item"><i class="fas fa-users"></i> Open cohort · 20–80 participants</div>
+            <div class="workshop-meta-item"><i class="fas fa-building"></i> Professionals / Career-changers</div>
+          </div>
+          <div class="workshop-outcome"><strong>Outcome:</strong> Certificate of Completion · Portfolio-ready DT project · Community access for 90 days post-cohort.</div>
+        </div>
+
+      </div>
+
+      <!-- Download CTA -->
+      <div class="download-cta reveal">
+        <h3>Want the full workshop overview?</h3>
+        <p>Download a one-page overview of all workshops — including format details, typical outcomes, and customisation options. Perfect for sharing with your team or leadership for approval.</p>
+        <a href="#contact" class="btn btn-primary"><i class="fas fa-download"></i> Download Workshop Overview</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MENTORSHIP & IMPACT
+  ============================================================ -->
+  <section id="mentorship" class="section section-alt">
+    <div class="container">
+      <span class="section-label">Mentorship &amp; Impact</span>
+      <h2 class="section-title">Careers Built, Companies Launched, Ideas Tested</h2>
+      <div class="accent-line"></div>
+
+      <div class="mentorship-hero">
+        <div>
+          <div class="mentorship-status">
+            <span class="pulse-dot"></span>
+            Currently accepting new mentorship enquiries for 2025
+          </div>
+          <p style="font-size:1.1rem;color:var(--text);line-height:1.8;margin-bottom:20px;">
+            Mentorship is the part of my work I am most proud of — and most protective of. I work 
+            with a small number of mentees at any given time, because real mentorship is slow, careful, 
+            and deeply personal work.
+          </p>
+          <p style="margin-bottom:28px;">
+            I mentor final-year students on innovation projects, early founders on product-market fit and design 
+            strategy, and mid-career professionals navigating pivots into innovation-adjacent roles. 
+            My mentees have gone on to launch funded startups, lead corporate innovation teams, publish research, 
+            and win national design competitions.
+          </p>
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-handshake"></i> Request Mentorship</a>
+        </div>
+
+        <div class="mentorship-metrics">
+          <div class="mentorship-metric">
+            <span class="mentorship-metric-num">40+</span>
+            <div class="mentorship-metric-label">Startups Mentored</div>
+          </div>
+          <div class="mentorship-metric">
+            <span class="mentorship-metric-num">200+</span>
+            <div class="mentorship-metric-label">Student Projects Guided</div>
+          </div>
+          <div class="mentorship-metric">
+            <span class="mentorship-metric-num">₹28Cr+</span>
+            <div class="mentorship-metric-label">Funding Raised by Mentees</div>
+          </div>
+          <div class="mentorship-metric">
+            <span class="mentorship-metric-num">94%</span>
+            <div class="mentorship-metric-label">Mentee Satisfaction Score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Cards -->
+      <h3 style="margin-bottom:28px;">From Mentorship to Momentum</h3>
+      <div class="story-cards">
+        <div class="story-card reveal">
+          <div class="story-avatar">RP</div>
+          <div class="story-name">Rohan Patil</div>
+          <div class="story-role">Co-founder, Khetify (Agritech) · Mentored 2021–22</div>
+          <p class="story-text">Rohan came to me with an idea and no business model. We spent 6 months applying design thinking to understand the real problems facing smallholder farmers before touching any technology. That process shaped everything.</p>
+          <div class="story-outcome"><i class="fas fa-trophy"></i> Raised ₹3.2Cr seed funding · NASSCOM DeepTech finalist 2023</div>
+        </div>
+        <div class="story-card reveal">
+          <div class="story-avatar">AG</div>
+          <div class="story-name">Anjali Gupta</div>
+          <div class="story-role">Innovation Lead, Persistent Systems · Mentored 2020</div>
+          <p class="story-text">Dr. Mehta helped me pivot from engineering thinking to design thinking leadership. He gave me frameworks and the confidence to apply them inside a conservative corporate environment where "innovation" had become a buzzword.</p>
+          <div class="story-outcome"><i class="fas fa-trophy"></i> Built internal DT centre of excellence · Promoted to Innovation Lead within 18 months</div>
+        </div>
+        <div class="story-card reveal">
+          <div class="story-avatar">VS</div>
+          <div class="story-name">Vikram Subramaniam</div>
+          <div class="story-role">PhD Scholar, IIT Madras · Mentored 2022–23</div>
+          <p class="story-text">My dissertation was stuck. Dr. Mehta helped me see that my methodology problem was actually a framing problem — I was trying to answer the wrong question. That conversation saved two years of misdirected research.</p>
+          <div class="story-outcome"><i class="fas fa-trophy"></i> Published in Design Studies · International conference presenter 2024</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONSULTANCY SERVICES
+  ============================================================ -->
+  <section id="consultancy" class="section section-dark">
+    <div class="container">
+      <span class="section-label section-label-light">Consultancy Services</span>
+      <h2 class="section-title" style="color:var(--white);">Working Together</h2>
+      <div class="accent-line"></div>
+      <p class="section-desc centered" style="color:rgba(255,255,255,0.65);">
+        I work with organisations and teams as a strategic partner — not a vendor. 
+        Every engagement is shaped by the specific challenge, culture, and ambition of the client.
+      </p>
+
+      <div class="consultancy-grid">
+        <div class="consultancy-card reveal">
+          <i class="fas fa-search"></i>
+          <h3>Design Research &amp; User Insight</h3>
+          <p>Deep-dive qualitative research — ethnography, contextual inquiry, user interviews, and synthesis — to give your team the real insight it needs before committing to design direction.</p>
+          <div class="consultancy-detail">
+            <span><i class="fas fa-clock"></i> Typical engagement: 4–8 weeks</span>
+            <span><i class="fas fa-sync-alt"></i> Models: Project-based / Retainer</span>
+            <span><i class="fas fa-users"></i> Best for: Product, UX, Innovation teams</span>
+          </div>
+        </div>
+        <div class="consultancy-card reveal">
+          <i class="fas fa-sitemap"></i>
+          <h3>Innovation Programme Design</h3>
+          <p>End-to-end design of internal innovation programmes — from diagnostic and framework selection to facilitation, measurement, and cultural embedding. Built for organisations serious about making innovation repeatable.</p>
+          <div class="consultancy-detail">
+            <span><i class="fas fa-clock"></i> Typical engagement: 8–16 weeks</span>
+            <span><i class="fas fa-sync-alt"></i> Models: Project-based / Advisory</span>
+            <span><i class="fas fa-users"></i> Best for: Enterprise, Government bodies</span>
+          </div>
+        </div>
+        <div class="consultancy-card reveal">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <h3>Executive &amp; Leadership Coaching</h3>
+          <p>One-on-one or small-group coaching for leaders seeking to develop a design thinking mindset — from navigating ambiguity to communicating innovation strategy and building team creative capability.</p>
+          <div class="consultancy-detail">
+            <span><i class="fas fa-clock"></i> Typical engagement: 3–6 months</span>
+            <span><i class="fas fa-sync-alt"></i> Models: Monthly retainer / Session-based</span>
+            <span><i class="fas fa-users"></i> Best for: C-suite, VPs, Founders</span>
+          </div>
+        </div>
+        <div class="consultancy-card reveal">
+          <i class="fas fa-flask"></i>
+          <h3>Startup Design Strategy</h3>
+          <p>Intensive advisory for early and growth-stage startups — using design thinking to validate product-market fit, refine user experience strategy, and build investor-ready narrative around customer insight.</p>
+          <div class="consultancy-detail">
+            <span><i class="fas fa-clock"></i> Typical engagement: 4–12 weeks</span>
+            <span><i class="fas fa-sync-alt"></i> Models: Project-based / Advisory / Equity</span>
+            <span><i class="fas fa-users"></i> Best for: Seed to Series A startups</span>
+          </div>
+        </div>
+        <div class="consultancy-card reveal">
+          <i class="fas fa-book-open"></i>
+          <h3>Curriculum &amp; Programme Advisory</h3>
+          <p>Advisory for universities and EdTech organisations seeking to integrate design thinking into their programmes — from single-module design to full-semester curricula and certification frameworks.</p>
+          <div class="consultancy-detail">
+            <span><i class="fas fa-clock"></i> Typical engagement: 6–12 weeks</span>
+            <span><i class="fas fa-sync-alt"></i> Models: Project-based / Annual advisory</span>
+            <span><i class="fas fa-users"></i> Best for: Universities, EdTech platforms</span>
+          </div>
+        </div>
+        <div class="consultancy-card reveal">
+          <i class="fas fa-microphone-alt"></i>
+          <h3>Keynote &amp; Guest Lectures</h3>
+          <p>Engaging, research-grounded keynote addresses and guest lectures on design thinking, innovation culture, AI in design, and entrepreneurship — tailored to your audience's sector and sophistication level.</p>
+          <div class="consultancy-detail">
+            <span><i class="fas fa-clock"></i> 45–90 minute formats</span>
+            <span><i class="fas fa-sync-alt"></i> Models: Per-event</span>
+            <span><i class="fas fa-users"></i> Best for: Conferences, Corporate Days, Academic Events</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <h3 style="color:var(--white);text-align:center;margin-bottom:32px;">Common Questions</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you work with organisations outside Pune / Maharashtra?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">Yes — approximately 40% of my consulting work is delivered remotely or in hybrid format. For in-person engagements, I travel across India and internationally for projects of appropriate scope and duration. Travel costs are discussed as part of the engagement agreement.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>How do I know which engagement model is right for me?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">Start with a 30-minute discovery call — no cost, no commitment. I ask questions about your challenge, context, and goals, and then recommend the most appropriate format. For many clients, the right starting point is a single workshop rather than an extended engagement, and I'll tell you honestly when that's the case.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you work with early-stage startups that have limited budgets?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">Yes, and I believe strongly in making expert design thinking guidance accessible at all stages. For early-stage startups, I offer flexible engagement models including equity-for-advisory arrangements, group cohort mentorship (more affordable than 1:1), and subsidised rates for social impact ventures. Let's talk before assuming cost is a barrier.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>What industries have you worked in?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-a">Healthtech, EdTech, FinTech, Manufacturing (SME and large enterprise), FMCG, Public Sector / Government, Sustainability / Circular Economy, Real Estate, and Software / SaaS. Design thinking is sector-agnostic at its core — the human-centred research skills transfer across any context where there are users with unmet needs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MEDIA & RECOGNITION
+  ============================================================ -->
+  <section id="media" class="section">
+    <div class="container">
+      <span class="section-label">Media &amp; Recognition</span>
+      <h2 class="section-title">In the Conversation</h2>
+      <div class="accent-line"></div>
+
+      <div class="media-grid">
+        <div class="media-card reveal">
+          <div class="media-source">The Economic Times</div>
+          <div class="media-headline">"Why India's Next Innovation Breakthrough Won't Come From Silicon Valley"</div>
+          <div class="media-date">Feature Interview · March 2024</div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-source">NASSCOM FutureSkills</div>
+          <div class="media-headline">Keynote: "AI Won't Replace Design Thinkers — Bad Design Thinkers Will"</div>
+          <div class="media-date">Annual Summit · January 2024</div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-source">Design India Podcast</div>
+          <div class="media-headline">Episode 112: "Making Design Thinking Work in the Real World — Not Just in Workshops"</div>
+          <div class="media-date">Podcast Feature · November 2023</div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-source">YourStory</div>
+          <div class="media-headline">"The Professor Who's Helped 40 Startups Find Their User Before Building Their Product"</div>
+          <div class="media-date">Startup Feature · August 2023</div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-source">IIM Bangalore Leadership Forum</div>
+          <div class="media-headline">Guest Lecture: "From Empathy Maps to Business Models — The Design Thinking Journey in Indian Startups"</div>
+          <div class="media-date">Guest Lecture · April 2023</div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-source">India Today Education</div>
+          <div class="media-headline">"The New Skills Engineering Graduates Actually Need"</div>
+          <div class="media-date">Panel Discussion Feature · February 2023</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BLOG / THOUGHT LEADERSHIP
+  ============================================================ -->
+  <section id="blog" class="section section-alt">
+    <div class="container">
+      <span class="section-label">Insights &amp; Thought Leadership</span>
+      <h2 class="section-title">What I'm Thinking About</h2>
+      <div class="accent-line"></div>
+      <p class="section-desc">
+        Writing is how I test my thinking. These are not polished press releases — they're working 
+        ideas, questions I'm sitting with, and frameworks I'm developing in real time.
+      </p>
+
+      <div class="blog-grid">
+        <div class="blog-card reveal">
+          <div class="blog-thumb blog-thumb-1">✍️</div>
+          <div class="blog-body">
+            <div class="blog-category">Featured Essay</div>
+            <h3>The Empathy Trap: Why Feeling for Your User Is Not the Same as Understanding Them</h3>
+            <p>The most dangerous thing I see in design thinking workshops is teams who believe that empathy means imagining how users feel. It doesn't. Empathy is a research practice, not an emotion exercise. Here's why that distinction matters enormously, and what to do about it...</p>
+            <div class="blog-footer">
+              <span>April 2024 · 8 min read</span>
+              <a href="#" class="btn-ghost btn" style="font-size:0.82rem;padding:0;">Read <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card reveal">
+          <div class="blog-thumb blog-thumb-2">🤖</div>
+          <div class="blog-body">
+            <div class="blog-category">AI &amp; Design</div>
+            <h3>Three Ways I'm Using AI in My Own Design Thinking Practice (And Two Ways I Tried and Stopped)</h3>
+            <p>Honest reflection on 12 months of integrating AI tools into my own consulting and research process. What worked, what didn't, and what the fundamental limit of AI in empathy-driven design really is.</p>
+            <div class="blog-footer">
+              <span>February 2024 · 6 min read</span>
+              <a href="#" class="btn-ghost btn" style="font-size:0.82rem;padding:0;">Read <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card reveal">
+          <div class="blog-thumb blog-thumb-3">🌏</div>
+          <div class="blog-body">
+            <div class="blog-category">Innovation</div>
+            <h3>Jugaad Is Not Design Thinking (But It Could Be)</h3>
+            <p>India has always been creative in constraints. Jugaad — frugal innovation — is culturally embedded. But is it the same as design thinking? The answer matters more than you'd expect for how we teach innovation.</p>
+            <div class="blog-footer">
+              <span>December 2023 · 5 min read</span>
+              <a href="#" class="btn-ghost btn" style="font-size:0.82rem;padding:0;">Read <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Currently Exploring Strip -->
+      <div class="exploring-strip reveal">
+        <i class="fas fa-compass"></i>
+        <div>
+          <div class="exploring-label">Currently Exploring</div>
+          <div class="exploring-text">Reading: "The War of Art" by Steven Pressfield &nbsp;·&nbsp; Thinking about: Whether design thinking needs a "Version 3.0" for the AI age &nbsp;·&nbsp; Experimenting with: Collaborative AI personas in user research sprints</div>
+        </div>
+      </div>
+
+      <!-- Free Resource -->
+      <div class="free-resource reveal">
+        <div>
+          <h3>Free Download: The 5-Day Design Thinking Sprint Framework</h3>
+          <p>A practical, printable guide to running your own design thinking sprint — with facilitation notes, template sheets, and real examples from past cohorts. Used by 800+ practitioners worldwide.</p>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="white-space:nowrap;"><i class="fas fa-download"></i> Get Free Framework</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title text-center">What People Say</h2>
+      <div class="accent-line centered"></div>
+      <p class="section-desc centered">
+        Unedited and unanonymised — because trust should be verifiable.
+      </p>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Dr. Mehta didn't teach us design thinking as a framework — he taught us to see problems differently. Six months after his workshop, our product team still uses the empathy mapping protocol he gave us every single sprint. That's not a training — that's a mindset shift."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PK</div>
+            <div>
+              <div class="testimonial-name">Priya Krishnamurthy</div>
+              <div class="testimonial-role">Head of Product, HealthifyMe (EdTech) · Workshop Participant</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I came to Dr. Mehta with a startup that had a product but no users. After 8 weeks of working together using his design thinking methodology, we scrapped 60% of what we'd built and rebuilt it around what users actually wanted. Best decision we ever made — we went from zero to 2,000 users in 3 months after the pivot."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SD</div>
+            <div>
+              <div class="testimonial-name">Siddharth Deshmukh</div>
+              <div class="testimonial-role">Founder, LearnLoop · Startup Mentee</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"What sets Aarav apart from every other design thinking facilitator I've worked with is that he understands business context deeply. He's not an idealistic academic who tells you to just 'be empathetic.' He builds pragmatic, evidence-based design processes that work inside real organisations with real constraints."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">NK</div>
+            <div>
+              <div class="testimonial-name">Nisha Kapoor</div>
+              <div class="testimonial-role">Chief Innovation Officer, Bajaj Finserv · Corporate Client</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Dr. Mehta's course on Design Thinking was the most impactful elective of my MBA. Not because it was the most difficult — but because it was the most honest. He shows you where your assumptions about users are wrong, which is uncomfortable, useful, and unforgettable."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AB</div>
+            <div>
+              <div class="testimonial-name">Aryan Bhatia</div>
+              <div class="testimonial-role">MBA Graduate, IIM Bangalore · Student</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I invited Dr. Mehta to run our annual leadership innovation day for 60 senior managers. He read the room perfectly — our team was sceptical at the start, and by the end they were asking when we could do it again. He has a rare ability to make rigorous methodology feel like genuine insight."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RN</div>
+            <div>
+              <div class="testimonial-name">Rekha Nair</div>
+              <div class="testimonial-role">VP HR &amp; L&D, Persistent Systems · Corporate Client</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As a co-researcher, Aarav is exactly what you want: intellectually generous, methodologically rigorous, and genuinely curious. Our collaborative paper emerged from a single conversation about a shared frustration. He thinks fast but writes carefully — a rare combination in academic practice."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MJ</div>
+            <div>
+              <div class="testimonial-name">Dr. Meera Joshi</div>
+              <div class="testimonial-role">Associate Professor, Symbiosis Design School · Research Collaborator</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Let's Build Something Worth Building</h2>
+      <div class="accent-line"></div>
+
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="reveal">
+          <p style="font-size:1.05rem;margin-bottom:36px;">
+            Whether you're a student looking for guidance, a founder navigating a pivotal decision, 
+            or an organisation ready to invest in design capability — I'd love to hear from you. 
+            All enquiries receive a personal response within 48 hours.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              aarav.mehta@innovationcraft.in
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-item-text">
+              <strong>Location</strong>
+              Pune, Maharashtra, India · Open to travel for consulting
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-university"></i></div>
+            <div class="contact-item-text">
+              <strong>Academic Office</strong>
+              School of Management, Symbiosis International University, Pune
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-item-text">
+              <strong>Response Time</strong>
+              Within 48 hours on weekdays · Currently accepting new engagements
+            </div>
+          </div>
+
+          <div style="margin-top:32px;">
+            <p style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--grey-300);margin-bottom:14px;">Connect Online</p>
+            <div style="display:flex;gap:12px;">
+              <a href="#" style="width:42px;height:42px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:0.95rem;" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" style="width:42px;height:42px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:0.95rem;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" style="width:42px;height:42px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:0.95rem;" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+              <a href="#" style="width:42px;height:42px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:0.95rem;" aria-label="ResearchGate"><i class="fas fa-flask"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form reveal">
+          <h3>Send an Enquiry</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" placeholder="Your first name"/>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" placeholder="Your last name"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Organisation / Institution</label>
+            <input type="text" placeholder="Your company or university"/>
+          </div>
+          <div class="form-group">
+            <label>Enquiry Type *</label>
+            <select>
+              <option value="" disabled selected>Select the nature of your enquiry</option>
+              <option>Student Mentorship</option>
+              <option>Startup / Founder Mentorship</option>
+              <option>Workshop or Training</option>
+              <option>Consultancy Engagement</option>
+              <option>Keynote / Speaking</option>
+              <option>Research Collaboration</option>
+              <option>Media / Press</option>
+              <option>Download Free Framework</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell me about your challenge or question *</label>
+            <textarea placeholder="Describe what you're working on, what you're hoping to achieve, and any relevant context. The more specific you are, the more useful my response will be."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:16px;">
+            <i class="fas fa-paper-plane"></i> Send Enquiry
+          </button>
+          <p style="font-size:0.78rem;text-align:center;margin-top:14px;color:var(--grey-300);">
+            No spam, no mailing lists. Just a personal reply from me within 48 hours.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);">
+            Dr. Aarav <span style="color:var(--gold);">Mehta</span>
+          </div>
+          <p>Design Thinking Professor &amp; Innovation Consultant. Making complex human problems solvable through rigour, empathy, and creative courage.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            <a href="#" aria-label="ResearchGate"><i class="fas fa-flask"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#blog">Insights</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Work With Me</h5>
+          <ul>
+            <li><a href="#workshops">Workshops</a></li>
+            <li><a href="#mentorship">Mentorship</a></li>
+            <li><a href="#consultancy">Consultancy</a></li>
+            <li><a href="#contact">Speaking</a></li>
+            <li><a href="#contact">Research Collaboration</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#blog">Free DT Sprint Framework</a></li>
+            <li><a href="#workshops">Workshop Overview PDF</a></li>
+            <li><a href="#research">Publications</a></li>
+            <li><a href="#contact">Media Kit</a></li>
+            <li><a href="#contact">Press Enquiries</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Dr. Aarav Mehta · All rights reserved</span>
+        <span>Designed with Design Thinking · <a href="#hero">Back to top ↑</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top -->
+  <button id="scrollTop" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ============================================================
+       JAVASCRIPT — Minimal & Purposeful
+  ============================================================ -->
+  <script>
+    // --- Navbar scroll behaviour ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // --- Hamburger menu ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+    // Close mobile nav on link click
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // --- Scroll reveal ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // --- FAQ accordion ---
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const isOpen = answer.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('active'));
+      // Toggle current
+      if (!isOpen) {
+        answer.classList.add('open');
+        el.classList.add('active');
+      }
+    }
+
+    // --- Animated counters ---
+    function animateCounter(el, target, suffix) {
+      let start = 0;
+      const duration = 1800;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          el.textContent = target + suffix;
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(start) + suffix;
+        }
+      }, 16);
+    }
+
+    // Trigger counters when impact bar is in view
+    const impactBar = document.querySelector('.impact-bar');
+    const counterData = [
+      { selector: '.impact-grid .impact-item:nth-child(1) .impact-number', val: 3000, suffix: '+' },
+      { selector: '.impact-grid .impact-item:nth-child(2) .impact-number', val: 40, suffix: '+' },
+      { selector: '.impact-grid .impact-item:nth-child(3) .impact-number', val: 200, suffix: '+' },
+      { selector: '.impact-grid .impact-item:nth-child(4) .impact-number', val: 75, suffix: '+' },
+    ];
+    let countersRun = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !countersRun) {
+        countersRun = true;
+        counterData.forEach(c => {
+          const el = document.querySelector(c.selector);
+          if (el) animateCounter(el, c.val, c.suffix);
+        });
+      }
+    }, { threshold: 0.5 });
+    if (impactBar) counterObserver.observe(impactBar);
+
+    // --- Mentorship metrics counter ---
+    const mentorshipNumbers = [
+      { selector: '.mentorship-metric:nth-child(1) .mentorship-metric-num', val: 40, suffix: '+' },
+      { selector: '.mentorship-metric:nth-child(2) .mentorship-metric-num', val: 200, suffix: '+' },
+      { selector: '.mentorship-metric:nth-child(4) .mentorship-metric-num', val: 94, suffix: '%' },
+    ];
+    let mentorCounterRun = false;
+    const mentorSection = document.getElementById('mentorship');
+    const mentorObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !mentorCounterRun) {
+        mentorCounterRun = true;
+        mentorshipNumbers.forEach(c => {
+          const el = document.querySelector(c.selector);
+          if (el) animateCounter(el, c.val, c.suffix);
+        });
+      }
+    }, { threshold: 0.3 });
+    if (mentorSection) mentorObserver.observe(mentorSection);
+
+    // --- Active nav link on scroll ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
